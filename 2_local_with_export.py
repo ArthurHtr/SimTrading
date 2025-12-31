@@ -1,13 +1,18 @@
 import os
 import csv
-from simtrading.runners.custom_runner import run_custom_backtest
-from simtrading.backtest_engine.entities.candle import Candle
+from simtrading import run_custom_backtest
+from simtrading import Candle
 from example_strategies.sma_strategy import SmaStrategy
 from config.config import API_KEY, SIMTRADING_URL
 
 # --- Configuration ---
-CSV_FILE_PATH = "example_data/BTC-USD.csv"
-SYMBOL_NAME = "BTC-USD"
+# Liste des symboles à backtester avec leurs fichiers CSV correspondants
+SYMBOLS_CONFIG = [
+    {"symbol": "BTC-USD", "file": "example_data/BTC-USD.csv"},
+    {"symbol": "ETH-USD", "file": "example_data/ETH-USD.csv"},
+    {"symbol": "AAPL", "file": "example_data/AAPL.csv"},
+    {"symbol": "TSLA", "file": "example_data/TSLA.csv"}
+]
 
 def load_candles_from_csv(file_path, symbol):
     """Charge les bougies depuis un fichier CSV local."""
@@ -15,7 +20,7 @@ def load_candles_from_csv(file_path, symbol):
     if not os.path.exists(file_path):
         raise FileNotFoundError(f"Fichier CSV introuvable : {file_path}")
         
-    print(f"Chargement des données depuis {file_path}...")
+    print(f"Chargement des données pour {symbol} depuis {file_path}...")
     with open(file_path, 'r') as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -38,10 +43,17 @@ if __name__ == "__main__":
         print("⚠️  ATTENTION : Vous n'avez pas configuré votre clé API dans config/config.py")
         print("L'export vers le serveur échouera probablement.")
 
-    # 1. Chargement des données
+    # 1. Chargement des données pour tous les symboles
+    candles_by_symbol = {}
+    
     try:
-        candles = load_candles_from_csv(CSV_FILE_PATH, SYMBOL_NAME)
-        print(f"✅ {len(candles)} bougies chargées pour {SYMBOL_NAME}.")
+        for item in SYMBOLS_CONFIG:
+            symbol = item["symbol"]
+            file_path = item["file"]
+            candles = load_candles_from_csv(file_path, symbol)
+            candles_by_symbol[symbol] = candles
+            print(f"✅ {len(candles)} bougies chargées pour {symbol}.")
+            
     except Exception as e:
         print(f"❌ Erreur lors du chargement des données : {e}")
         exit(1)
@@ -56,11 +68,11 @@ if __name__ == "__main__":
     # 3. Exécution du backtest AVEC export
     print("Lancement du backtest et envoi des résultats...")
     results = run_custom_backtest(
-        initial_cash=10_000.0,
+        initial_cash=100_000.0,
         strategy=strategy,
         fee_rate=0.001,
         margin_requirement=1.0,
-        candles_by_symbol={SYMBOL_NAME: candles},
+        candles_by_symbol=candles_by_symbol,
         save_results_locally=True,
         output_dir="backtest_results_export",
         verbose=True,
@@ -71,8 +83,6 @@ if __name__ == "__main__":
         base_url=SIMTRADING_URL
     )
 
-    print("\n=== Résultats ===")
-    print(f"Capital Final : {results.final_equity:.2f} $")
-    print(f"Performance   : {results.total_return_percentage:.2f} %")
-    print("✅ Résultats exportés vers la plateforme SimTrading.")
-    print("Connectez-vous à votre dashboard pour voir les graphiques.")
+    # 4. Affichage des résultats    
+    # Résultats exportés vers la plateforme SimTrading et dans le dossier local 'backtest_results_export'.
+    # Connectez-vous à votre dashboard pour voir les graphiques.

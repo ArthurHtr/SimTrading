@@ -46,9 +46,9 @@ if __name__ == "__main__":
             export_to_server=True
         )
         
-        print("\n=== Succès ===")
-        print(f"Backtest {BACKTEST_ID} terminé.")
-        print(f"Performance : {final_results.total_return_percentage:.2f} %")
-        
     except Exception as e:
         print(f"\n❌ Une erreur est survenue : {e}")
+
+
+    # 3. Affichage des résultats
+    # Vous trouverez les résultats détaillés dans le dossier backtest_results_cloud et sur la plateforme SimTrading
