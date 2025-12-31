@@ -40,7 +40,7 @@ if __name__ == "__main__":
     print("=== Mode 2 : Backtest Local + Export Cloud ===")
     
     if API_KEY == "votre_cle_api_ici":
-        print("⚠️  ATTENTION : Vous n'avez pas configuré votre clé API dans config/config.py")
+        print("ATTENTION : Vous n'avez pas configuré votre clé API dans config/config.py")
         print("L'export vers le serveur échouera probablement.")
 
     # 1. Chargement des données pour tous les symboles
@@ -52,10 +52,10 @@ if __name__ == "__main__":
             file_path = item["file"]
             candles = load_candles_from_csv(file_path, symbol)
             candles_by_symbol[symbol] = candles
-            print(f"✅ {len(candles)} bougies chargées pour {symbol}.")
+            print(f"{len(candles)} bougies chargées pour {symbol}.")
             
     except Exception as e:
-        print(f"❌ Erreur lors du chargement des données : {e}")
+        print(f"Erreur lors du chargement des données : {e}")
         exit(1)
 
     # 2. Initialisation de la stratégie

@@ -48,10 +48,10 @@ if __name__ == "__main__":
             file_path = item["file"]
             candles = load_candles_from_csv(file_path, symbol)
             candles_by_symbol[symbol] = candles
-            print(f"✅ {len(candles)} bougies chargées pour {symbol}.")
+            print(f"{len(candles)} bougies chargées pour {symbol}.")
             
     except Exception as e:
-        print(f"❌ Erreur lors du chargement des données : {e}")
+        print(f"Erreur lors du chargement des données : {e}")
         exit(1)
 
     # 2. Initialisation de la stratégie

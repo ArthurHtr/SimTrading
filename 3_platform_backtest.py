@@ -10,11 +10,11 @@ if __name__ == "__main__":
     print("=== Mode 3 : Platform Backtest (Cloud Run) ===")
     
     if API_KEY == "votre_cle_api_ici":
-        print("⚠️  Erreur : Clé API manquante dans config/config.py")
+        print("Erreur : Clé API manquante dans config/config.py")
         exit(1)
 
     if BACKTEST_ID == "remplacez_par_votre_id_backtest":
-        print("⚠️  Erreur : Veuillez renseigner un BACKTEST_ID valide.")
+        print("Erreur : Veuillez renseigner un BACKTEST_ID valide.")
         print("Créez un backtest sur la plateforme et copiez son ID.")
         exit(1)
 
@@ -47,7 +47,7 @@ if __name__ == "__main__":
         )
         
     except Exception as e:
-        print(f"\n❌ Une erreur est survenue : {e}")
+        print(f"\nErreur : Une erreur est survenue : {e}")
 
 
     # 3. Affichage des résultats
