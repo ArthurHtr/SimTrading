@@ -16,16 +16,16 @@ SimTrading est conçu pour s'adapter à votre flux de travail, du prototypage ra
 
 ### 1. Mode Local (Prototypage Rapide)
 Idéal pour le développement initial. Vous exécutez vos backtests entièrement sur votre machine avec vos propres données (fichiers CSV, DataFrames Pandas).
-- **Avantages** : Rapidité, confidentialité totale des données, pas de dépendance internet.
+- **Avantages** : confidentialité totale des données, pas de dépendance internet.
 - **Fichier exemple** : `1_local_backtest.py`
 
 ### 2. Mode Local + Export (Visualisation Cloud)
-Le meilleur des deux mondes. Vous exécutez le moteur localement (puissance de votre CPU) mais envoyez les résultats (trades, métriques, courbes) sur la plateforme SimTrading pour profiter des outils d'analyse visuelle avancés.
-- **Avantages** : Puissance locale + Visualisation web, partage de résultats.
+Vous exécutez le moteur localement avec vos données mais envoyez les résultats (trades, métriques, courbes) sur la plateforme SimTrading pour profiter des outils d'analyse visuelle avancés.
+- **Avantages** : Flexibilité + Visualisation web.
 - **Fichier exemple** : `2_local_with_export.py`
 
 ### 3. Mode Plateforme (Cloud Run)
-Vous configurez votre backtest sur l'interface web (période, symboles, capital) et lancez l'exécution. Le script Python récupère la configuration, exécute la stratégie et renvoie les résultats.
+Le meilleur des deux mondes. Vous configurez votre backtest sur l'interface web (période, symboles, capital) et lancez l'exécution. Le script Python récupère la configuration, exécute la stratégie et renvoie les résultats.
 - **Avantages** : Centralisation, gestion des données de marché par la plateforme.
 - **Fichier exemple** : `3_platform_backtest.py`
 
